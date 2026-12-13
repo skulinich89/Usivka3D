@@ -1,0 +1,936 @@
+PS E:\Usivka3D\Usivka3D\Assets\RoadNetwork_Data> py -c "import sys, pyproj; print('PREIMPORT:', pyproj.__version__); sys.argv=['validate_usivka3d.py','--geojson','Usivka3D_network_v2_with_anchor.geojson','--csv','Usivka3D_coordinates_v2.csv','--xlsx','Usivka3D_coordinates_v2.xlsx']; import runpy; runpy.run_path('validate_usivka3d.py', run_name='__main__')"
+PREIMPORT: 3.8.0
+
+========== Usivka3D validation report ==========
+[PASS] Файл існує: Usivka3D_network_v2_with_anchor.geojson
+[PASS] Файл існує: Usivka3D_coordinates_v2.csv
+[PASS] Файл існує: Usivka3D_coordinates_v2.xlsx
+[PASS] GeoJSON має тип FeatureCollection
+[PASS] Кількість GeoJSON Features — отримано 37, очікується 37
+[PASS] Кількість геометрій Point — отримано 30, очікується 30
+[PASS] Кількість геометрій LineString — отримано 7, очікується 7
+[PASS] GeoJSON не містить інших типів геометрій — {}
+[PASS] Унікальність ID GeoJSON — дублікати/відсутні ID: []
+[PASS] Опорна точка anchor_usivka_center_church — отримано [31.68782, 50.521978], очікується [31.68782, 50.521978]
+[PASS] Anchor UTM Easting — |Δ|=0, допуск=0.02
+[PASS] Anchor UTM Northing — |Δ|=0, допуск=0.02
+[WARN] Можлива помилка ідентифікатора 0101004 — перевірити вручну; очікуваний запис: O-101004
+[WARN] Можлива помилка ідентифікатора T2541 — перевірити вручну; очікуваний запис: T-25-41
+[WARN] Можлива помилка ідентифікатора O101004 — перевірити вручну; очікуваний запис: O-101004
+[PASS] CSV містить усі обов'язкові колонки — відсутні: []
+[PASS] CSV: немає повторних ключів (Feature ID, тип, індекс) — повторів: 0
+[PASS] CSV: кількість рядків — отримано 55, очікується 55
+[PASS] CSV: кількість Point-рядків — отримано 30, очікується 30
+[PASS] CSV: кількість LineString-вершин — отримано 25, очікується 25
+[PASS] CSV: Point ID відповідають GeoJSON — відсутні=[]; зайві=[]
+[PASS] CSV: LineString ID відповідають GeoJSON — відсутні=[]; зайві=[]
+[PASS] CSV: road_usivka_sofiyivka_pt0_sofiyivka longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_sofiyivka_pt0_sofiyivka latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_sofiyivka_pt0_sofiyivka UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt0_sofiyivka UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt0_sofiyivka ΔE (м) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt0_sofiyivka ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt0_sofiyivka x_local (м) — |Δ|=2.31921148952e-11, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt0_sofiyivka z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt1_bend longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_sofiyivka_pt1_bend latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_sofiyivka_pt1_bend UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt1_bend UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt1_bend ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt1_bend ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt1_bend x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt1_bend z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt2_usivka_west longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_sofiyivka_pt2_usivka_west latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_sofiyivka_pt2_usivka_west UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt2_usivka_west UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt2_usivka_west ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt2_usivka_west ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt2_usivka_west x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_pt2_usivka_west z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt0_fork longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_pt0_fork latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_pt0_fork UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt0_fork UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt0_fork ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt0_fork ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt0_fork x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt0_fork z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt1 longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_pt1 latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_pt1 UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt1 UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt1 ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt1 ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt1 x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt1 z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt2_bend longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_pt2_bend latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_pt2_bend UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt2_bend UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt2_bend ΔE (м) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt2_bend ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt2_bend x_local (м) — |Δ|=2.33058017329e-11, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt2_bend z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt3_forest_belt longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_pt3_forest_belt latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_pt3_forest_belt UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt3_forest_belt UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt3_forest_belt ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt3_forest_belt ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt3_forest_belt x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt3_forest_belt z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt4_cherevky_entry longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_pt4_cherevky_entry latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_pt4_cherevky_entry UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt4_cherevky_entry UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt4_cherevky_entry ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt4_cherevky_entry ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt4_cherevky_entry x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_pt4_cherevky_entry z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt0_usivka_north longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_pt0_usivka_north latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_pt0_usivka_north UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt0_usivka_north UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt0_usivka_north ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt0_usivka_north ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt0_usivka_north x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt0_usivka_north z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt1 longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_pt1 latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_pt1 UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt1 UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt1 ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt1 ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt1 x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt1 z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt2 longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_pt2 latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_pt2 UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt2 UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt2 ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt2 ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt2 x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt2 z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt3_approach longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_pt3_approach latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_pt3_approach UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt3_approach UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt3_approach ΔE (м) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt3_approach ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt3_approach x_local (м) — |Δ|=2.31921148952e-11, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_pt3_approach z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_exit_to_dam3_novyi_bykiv longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_staryi_bykiv_exit_to_dam3_novyi_bykiv latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_staryi_bykiv_exit_to_dam3_novyi_bykiv UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_exit_to_dam3_novyi_bykiv UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_exit_to_dam3_novyi_bykiv ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_exit_to_dam3_novyi_bykiv ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_exit_to_dam3_novyi_bykiv x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_exit_to_dam3_novyi_bykiv z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_3_staryi_bykiv_novyi_bykiv longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: dam_3_staryi_bykiv_novyi_bykiv latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: dam_3_staryi_bykiv_novyi_bykiv UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_3_staryi_bykiv_novyi_bykiv UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_3_staryi_bykiv_novyi_bykiv ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_3_staryi_bykiv_novyi_bykiv ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_3_staryi_bykiv_novyi_bykiv x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_3_staryi_bykiv_novyi_bykiv z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_novyi_bykiv_h07_to_dam3_staryi_bykiv longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_novyi_bykiv_h07_to_dam3_staryi_bykiv latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_novyi_bykiv_h07_to_dam3_staryi_bykiv UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_novyi_bykiv_h07_to_dam3_staryi_bykiv UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_novyi_bykiv_h07_to_dam3_staryi_bykiv ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_novyi_bykiv_h07_to_dam3_staryi_bykiv ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_novyi_bykiv_h07_to_dam3_staryi_bykiv x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_novyi_bykiv_h07_to_dam3_staryi_bykiv z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_exit_sw_to_nova_basan longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_staryi_bykiv_exit_sw_to_nova_basan latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_staryi_bykiv_exit_sw_to_nova_basan UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_exit_sw_to_nova_basan UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_exit_sw_to_nova_basan ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_exit_sw_to_nova_basan ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_exit_sw_to_nova_basan x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_exit_sw_to_nova_basan z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_mid longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_staryi_bykiv_nova_basan_mid latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_staryi_bykiv_nova_basan_mid UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_mid UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_mid ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_mid ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_mid x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_mid z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_nova_basan_start_to_staryi_bykiv longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_nova_basan_start_to_staryi_bykiv latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_nova_basan_start_to_staryi_bykiv UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_nova_basan_start_to_staryi_bykiv UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_nova_basan_start_to_staryi_bykiv ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_nova_basan_start_to_staryi_bykiv ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_nova_basan_start_to_staryi_bykiv x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_nova_basan_start_to_staryi_bykiv z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_krasne_turn_to_dam1_usivka longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_zhurivka_krasne_turn_to_dam1_usivka latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_zhurivka_krasne_turn_to_dam1_usivka UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_krasne_turn_to_dam1_usivka UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_krasne_turn_to_dam1_usivka ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_krasne_turn_to_dam1_usivka ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_krasne_turn_to_dam1_usivka x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_krasne_turn_to_dam1_usivka z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_dam1_east_approach_to_usivka longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_zhurivka_dam1_east_approach_to_usivka latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_zhurivka_dam1_east_approach_to_usivka UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_dam1_east_approach_to_usivka UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_dam1_east_approach_to_usivka ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_dam1_east_approach_to_usivka ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_dam1_east_approach_to_usivka x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_dam1_east_approach_to_usivka z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_1_usivka_zhurivka longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: dam_1_usivka_zhurivka latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: dam_1_usivka_zhurivka UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_1_usivka_zhurivka UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_1_usivka_zhurivka ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_1_usivka_zhurivka ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_1_usivka_zhurivka x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_1_usivka_zhurivka z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_dam1_west_approach longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_dam1_west_approach latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_dam1_west_approach UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_dam1_west_approach UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_dam1_west_approach ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_dam1_west_approach ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_dam1_west_approach x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_dam1_west_approach z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_node_usivka_krasne_start longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_zhurivka_node_usivka_krasne_start latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_zhurivka_node_usivka_krasne_start UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_node_usivka_krasne_start UTM Northing (EPSG:32636) — |Δ|=9.31322574615e-10, допуск=0.02
+[PASS] CSV: road_zhurivka_node_usivka_krasne_start ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_node_usivka_krasne_start ΔN (м) — |Δ|=9.31322574615e-10, допуск=0.02
+[PASS] CSV: road_zhurivka_node_usivka_krasne_start x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_node_usivka_krasne_start z_local (м) — |Δ|=3.72551767214e-10, допуск=0.02
+[PASS] CSV: road_krasne_exit_se_to_zhurivka_usivka longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_krasne_exit_se_to_zhurivka_usivka latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_krasne_exit_se_to_zhurivka_usivka UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_krasne_exit_se_to_zhurivka_usivka UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_krasne_exit_se_to_zhurivka_usivka ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_krasne_exit_se_to_zhurivka_usivka ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_krasne_exit_se_to_zhurivka_usivka x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_krasne_exit_se_to_zhurivka_usivka z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_krasne_exit_nw_to_novyi_bykiv longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_krasne_exit_nw_to_novyi_bykiv latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_krasne_exit_nw_to_novyi_bykiv UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_krasne_exit_nw_to_novyi_bykiv UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_krasne_exit_nw_to_novyi_bykiv ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_krasne_exit_nw_to_novyi_bykiv ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_krasne_exit_nw_to_novyi_bykiv x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_krasne_exit_nw_to_novyi_bykiv z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_novyi_bykiv_node_to_krasne longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_novyi_bykiv_node_to_krasne latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_novyi_bykiv_node_to_krasne UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_novyi_bykiv_node_to_krasne UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_novyi_bykiv_node_to_krasne ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_novyi_bykiv_node_to_krasne ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_novyi_bykiv_node_to_krasne x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_novyi_bykiv_node_to_krasne z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_to_dam2_cherevky_approach longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_zhurivka_to_dam2_cherevky_approach latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_zhurivka_to_dam2_cherevky_approach UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_to_dam2_cherevky_approach UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_to_dam2_cherevky_approach ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_to_dam2_cherevky_approach ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_to_dam2_cherevky_approach x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_zhurivka_to_dam2_cherevky_approach z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_2_cherevky_zhurivka longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: dam_2_cherevky_zhurivka latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: dam_2_cherevky_zhurivka UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_2_cherevky_zhurivka UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_2_cherevky_zhurivka ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_2_cherevky_zhurivka ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_2_cherevky_zhurivka x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: dam_2_cherevky_zhurivka z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_cherevky_to_dam2_approach longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_cherevky_to_dam2_approach latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_cherevky_to_dam2_approach UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_cherevky_to_dam2_approach UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_cherevky_to_dam2_approach ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_cherevky_to_dam2_approach ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_cherevky_to_dam2_approach x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_cherevky_to_dam2_approach z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: anchor_usivka_center_church longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: anchor_usivka_center_church latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: anchor_usivka_center_church UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: anchor_usivka_center_church UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: anchor_usivka_center_church ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: anchor_usivka_center_church ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: anchor_usivka_center_church x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: anchor_usivka_center_church z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line індекси вершин — таблиця=[0, 1, 2], GeoJSON=0..2
+[PASS] CSV: road_usivka_sofiyivka_line[0] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_sofiyivka_line[0] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_sofiyivka_line[0] UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[0] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[0] ΔE (м) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[0] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[0] x_local (м) — |Δ|=2.31921148952e-11, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[0] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[1] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_sofiyivka_line[1] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_sofiyivka_line[1] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[1] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[1] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[1] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[1] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[1] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[2] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_sofiyivka_line[2] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_sofiyivka_line[2] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[2] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[2] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[2] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[2] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_sofiyivka_line[2] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line індекси вершин — таблиця=[0, 1, 2, 3, 4], GeoJSON=0..4
+[PASS] CSV: road_usivka_cherevky_line[0] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_line[0] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_line[0] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[0] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[0] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[0] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[0] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[0] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[1] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_line[1] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_line[1] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[1] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[1] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[1] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[1] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[1] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[2] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_line[2] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_line[2] UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[2] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[2] ΔE (м) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[2] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[2] x_local (м) — |Δ|=2.33058017329e-11, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[2] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[3] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_line[3] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_line[3] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[3] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[3] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[3] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[3] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[3] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[4] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_line[4] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_cherevky_line[4] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[4] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[4] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[4] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[4] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_cherevky_line[4] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line індекси вершин — таблиця=[0, 1, 2, 3], GeoJSON=0..3
+[PASS] CSV: road_usivka_staryi_bykiv_line[0] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_line[0] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_line[0] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[0] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[0] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[0] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[0] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[0] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[1] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_line[1] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_line[1] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[1] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[1] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[1] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[1] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[1] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[2] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_line[2] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_line[2] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[2] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[2] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[2] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[2] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[2] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[3] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_line[3] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_usivka_staryi_bykiv_line[3] UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[3] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[3] ΔE (м) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[3] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[3] x_local (м) — |Δ|=2.31921148952e-11, допуск=0.02
+[PASS] CSV: road_usivka_staryi_bykiv_line[3] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line індекси вершин — таблиця=[0, 1, 2], GeoJSON=0..2
+[PASS] CSV: road_dam3_corridor_line[0] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam3_corridor_line[0] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam3_corridor_line[0] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[0] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[0] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[0] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[0] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[0] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[1] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam3_corridor_line[1] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam3_corridor_line[1] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[1] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[1] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[1] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[1] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[1] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[2] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam3_corridor_line[2] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam3_corridor_line[2] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[2] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[2] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[2] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[2] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam3_corridor_line[2] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line індекси вершин — таблиця=[0, 1, 2], GeoJSON=0..2
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[0] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[0] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[0] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[0] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[0] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[0] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[0] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[0] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[1] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[1] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[1] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[1] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[1] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[1] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[1] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[1] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[2] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[2] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[2] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[2] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[2] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[2] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[2] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_staryi_bykiv_nova_basan_line[2] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line індекси вершин — таблиця=[0, 1, 2, 3], GeoJSON=0..3
+[PASS] CSV: road_dam1_corridor_line[0] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam1_corridor_line[0] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam1_corridor_line[0] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[0] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[0] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[0] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[0] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[0] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[1] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam1_corridor_line[1] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam1_corridor_line[1] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[1] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[1] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[1] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[1] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[1] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[2] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam1_corridor_line[2] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam1_corridor_line[2] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[2] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[2] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[2] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[2] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[2] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[3] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam1_corridor_line[3] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam1_corridor_line[3] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[3] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[3] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[3] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[3] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam1_corridor_line[3] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line індекси вершин — таблиця=[0, 1, 2], GeoJSON=0..2
+[PASS] CSV: road_dam2_corridor_line[0] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam2_corridor_line[0] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam2_corridor_line[0] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[0] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[0] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[0] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[0] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[0] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[1] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam2_corridor_line[1] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam2_corridor_line[1] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[1] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[1] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[1] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[1] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[1] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[2] longitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam2_corridor_line[2] latitude — |Δ|=0, допуск=1e-09
+[PASS] CSV: road_dam2_corridor_line[2] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[2] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[2] ΔE (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[2] ΔN (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[2] x_local (м) — |Δ|=0, допуск=0.02
+[PASS] CSV: road_dam2_corridor_line[2] z_local (м) — |Δ|=0, допуск=0.02
+[PASS] XLSX: аркуш 'Coordinates_All_Vertices' містить усі обов'язкові колонки — відсутні: []
+[FAIL] XLSX: немає повторних ключів (Feature ID, тип, індекс) — повторів: 1
+[FAIL] XLSX: кількість рядків — отримано 58, очікується 55
+[PASS] XLSX: кількість Point-рядків — отримано 30, очікується 30
+[PASS] XLSX: кількість LineString-вершин — отримано 25, очікується 25
+[PASS] XLSX: Point ID відповідають GeoJSON — відсутні=[]; зайві=[]
+[PASS] XLSX: LineString ID відповідають GeoJSON — відсутні=[]; зайві=[]
+[PASS] XLSX: road_usivka_sofiyivka_pt0_sofiyivka longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_sofiyivka_pt0_sofiyivka latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_sofiyivka_pt0_sofiyivka UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_usivka_sofiyivka_pt0_sofiyivka UTM Northing (EPSG:32636) — |Δ|=9.31322574615e-10, допуск=0.02
+[FAIL] XLSX: road_usivka_sofiyivka_pt0_sofiyivka ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_pt0_sofiyivka ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_pt0_sofiyivka x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_pt0_sofiyivka z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_sofiyivka_pt1_bend longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_sofiyivka_pt1_bend latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_sofiyivka_pt1_bend UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_usivka_sofiyivka_pt1_bend UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_sofiyivka_pt1_bend ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_pt1_bend ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_pt1_bend x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_pt1_bend z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_sofiyivka_pt2_usivka_west longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_sofiyivka_pt2_usivka_west latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_sofiyivka_pt2_usivka_west UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_usivka_sofiyivka_pt2_usivka_west UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_sofiyivka_pt2_usivka_west ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_pt2_usivka_west ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_pt2_usivka_west x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_pt2_usivka_west z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_cherevky_pt0_fork longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_pt0_fork latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_pt0_fork UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_usivka_cherevky_pt0_fork UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_cherevky_pt0_fork ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt0_fork ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt0_fork x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt0_fork z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_cherevky_pt1 longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_pt1 latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_pt1 UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_usivka_cherevky_pt1 UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_cherevky_pt1 ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt1 ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt1 x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt1 z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_cherevky_pt2_bend longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_pt2_bend latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_pt2_bend UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_usivka_cherevky_pt2_bend UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_cherevky_pt2_bend ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt2_bend ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt2_bend x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt2_bend z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_cherevky_pt3_forest_belt longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_pt3_forest_belt latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_pt3_forest_belt UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_usivka_cherevky_pt3_forest_belt UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_cherevky_pt3_forest_belt ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt3_forest_belt ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt3_forest_belt x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt3_forest_belt z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_cherevky_pt4_cherevky_entry longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_pt4_cherevky_entry latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_pt4_cherevky_entry UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_usivka_cherevky_pt4_cherevky_entry UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_cherevky_pt4_cherevky_entry ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt4_cherevky_entry ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt4_cherevky_entry x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_pt4_cherevky_entry z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_staryi_bykiv_pt0_usivka_north longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_pt0_usivka_north latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_pt0_usivka_north UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_usivka_staryi_bykiv_pt0_usivka_north UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt0_usivka_north ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt0_usivka_north ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt0_usivka_north x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt0_usivka_north z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_staryi_bykiv_pt1 longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_pt1 latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_pt1 UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_usivka_staryi_bykiv_pt1 UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt1 ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt1 ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt1 x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt1 z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_staryi_bykiv_pt2 longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_pt2 latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_pt2 UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_usivka_staryi_bykiv_pt2 UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt2 ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt2 ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt2 x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt2 z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_staryi_bykiv_pt3_approach longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_pt3_approach latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_pt3_approach UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_usivka_staryi_bykiv_pt3_approach UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt3_approach ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt3_approach ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt3_approach x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_pt3_approach z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_staryi_bykiv_exit_to_dam3_novyi_bykiv longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_staryi_bykiv_exit_to_dam3_novyi_bykiv latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_staryi_bykiv_exit_to_dam3_novyi_bykiv UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_staryi_bykiv_exit_to_dam3_novyi_bykiv UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_staryi_bykiv_exit_to_dam3_novyi_bykiv ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_exit_to_dam3_novyi_bykiv ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_exit_to_dam3_novyi_bykiv x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_exit_to_dam3_novyi_bykiv z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: dam_3_staryi_bykiv_novyi_bykiv longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: dam_3_staryi_bykiv_novyi_bykiv latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: dam_3_staryi_bykiv_novyi_bykiv UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: dam_3_staryi_bykiv_novyi_bykiv UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: dam_3_staryi_bykiv_novyi_bykiv ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: dam_3_staryi_bykiv_novyi_bykiv ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: dam_3_staryi_bykiv_novyi_bykiv x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: dam_3_staryi_bykiv_novyi_bykiv z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_novyi_bykiv_h07_to_dam3_staryi_bykiv longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_novyi_bykiv_h07_to_dam3_staryi_bykiv latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_novyi_bykiv_h07_to_dam3_staryi_bykiv UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_novyi_bykiv_h07_to_dam3_staryi_bykiv UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_novyi_bykiv_h07_to_dam3_staryi_bykiv ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_novyi_bykiv_h07_to_dam3_staryi_bykiv ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_novyi_bykiv_h07_to_dam3_staryi_bykiv x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_novyi_bykiv_h07_to_dam3_staryi_bykiv z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_staryi_bykiv_exit_sw_to_nova_basan longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_staryi_bykiv_exit_sw_to_nova_basan latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_staryi_bykiv_exit_sw_to_nova_basan UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_staryi_bykiv_exit_sw_to_nova_basan UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_staryi_bykiv_exit_sw_to_nova_basan ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_exit_sw_to_nova_basan ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_exit_sw_to_nova_basan x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_exit_sw_to_nova_basan z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_staryi_bykiv_nova_basan_mid longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_staryi_bykiv_nova_basan_mid latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_staryi_bykiv_nova_basan_mid UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_staryi_bykiv_nova_basan_mid UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_mid ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_mid ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_mid x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_mid z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_nova_basan_start_to_staryi_bykiv longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_nova_basan_start_to_staryi_bykiv latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_nova_basan_start_to_staryi_bykiv UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_nova_basan_start_to_staryi_bykiv UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_nova_basan_start_to_staryi_bykiv ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_nova_basan_start_to_staryi_bykiv ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_nova_basan_start_to_staryi_bykiv x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_nova_basan_start_to_staryi_bykiv z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_zhurivka_krasne_turn_to_dam1_usivka longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_zhurivka_krasne_turn_to_dam1_usivka latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_zhurivka_krasne_turn_to_dam1_usivka UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_zhurivka_krasne_turn_to_dam1_usivka UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_zhurivka_krasne_turn_to_dam1_usivka ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_zhurivka_krasne_turn_to_dam1_usivka ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_zhurivka_krasne_turn_to_dam1_usivka x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_zhurivka_krasne_turn_to_dam1_usivka z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_zhurivka_dam1_east_approach_to_usivka longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_zhurivka_dam1_east_approach_to_usivka latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_zhurivka_dam1_east_approach_to_usivka UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_zhurivka_dam1_east_approach_to_usivka UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_zhurivka_dam1_east_approach_to_usivka ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_zhurivka_dam1_east_approach_to_usivka ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_zhurivka_dam1_east_approach_to_usivka x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_zhurivka_dam1_east_approach_to_usivka z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: dam_1_usivka_zhurivka longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: dam_1_usivka_zhurivka latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: dam_1_usivka_zhurivka UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: dam_1_usivka_zhurivka UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: dam_1_usivka_zhurivka ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: dam_1_usivka_zhurivka ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: dam_1_usivka_zhurivka x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: dam_1_usivka_zhurivka z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_dam1_west_approach longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_dam1_west_approach latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_dam1_west_approach UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_usivka_dam1_west_approach UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_dam1_west_approach ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_dam1_west_approach ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_dam1_west_approach x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_dam1_west_approach z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_zhurivka_node_usivka_krasne_start longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_zhurivka_node_usivka_krasne_start latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_zhurivka_node_usivka_krasne_start UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_zhurivka_node_usivka_krasne_start UTM Northing (EPSG:32636) — |Δ|=9.31322574615e-10, допуск=0.02
+[FAIL] XLSX: road_zhurivka_node_usivka_krasne_start ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_zhurivka_node_usivka_krasne_start ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_zhurivka_node_usivka_krasne_start x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_zhurivka_node_usivka_krasne_start z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_krasne_exit_se_to_zhurivka_usivka longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_krasne_exit_se_to_zhurivka_usivka latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_krasne_exit_se_to_zhurivka_usivka UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_krasne_exit_se_to_zhurivka_usivka UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_krasne_exit_se_to_zhurivka_usivka ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_krasne_exit_se_to_zhurivka_usivka ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_krasne_exit_se_to_zhurivka_usivka x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_krasne_exit_se_to_zhurivka_usivka z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_krasne_exit_nw_to_novyi_bykiv longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_krasne_exit_nw_to_novyi_bykiv latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_krasne_exit_nw_to_novyi_bykiv UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_krasne_exit_nw_to_novyi_bykiv UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_krasne_exit_nw_to_novyi_bykiv ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_krasne_exit_nw_to_novyi_bykiv ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_krasne_exit_nw_to_novyi_bykiv x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_krasne_exit_nw_to_novyi_bykiv z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_novyi_bykiv_node_to_krasne longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_novyi_bykiv_node_to_krasne latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_novyi_bykiv_node_to_krasne UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_novyi_bykiv_node_to_krasne UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_novyi_bykiv_node_to_krasne ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_novyi_bykiv_node_to_krasne ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_novyi_bykiv_node_to_krasne x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_novyi_bykiv_node_to_krasne z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_zhurivka_to_dam2_cherevky_approach longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_zhurivka_to_dam2_cherevky_approach latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_zhurivka_to_dam2_cherevky_approach UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_zhurivka_to_dam2_cherevky_approach UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_zhurivka_to_dam2_cherevky_approach ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_zhurivka_to_dam2_cherevky_approach ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_zhurivka_to_dam2_cherevky_approach x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_zhurivka_to_dam2_cherevky_approach z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: dam_2_cherevky_zhurivka longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: dam_2_cherevky_zhurivka latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: dam_2_cherevky_zhurivka UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: dam_2_cherevky_zhurivka UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: dam_2_cherevky_zhurivka ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: dam_2_cherevky_zhurivka ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: dam_2_cherevky_zhurivka x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: dam_2_cherevky_zhurivka z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_cherevky_to_dam2_approach longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_cherevky_to_dam2_approach latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_cherevky_to_dam2_approach UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_cherevky_to_dam2_approach UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_cherevky_to_dam2_approach ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_cherevky_to_dam2_approach ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_cherevky_to_dam2_approach x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_cherevky_to_dam2_approach z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: anchor_usivka_center_church longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: anchor_usivka_center_church latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: anchor_usivka_center_church UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: anchor_usivka_center_church UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: anchor_usivka_center_church ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: anchor_usivka_center_church ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: anchor_usivka_center_church x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: anchor_usivka_center_church z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_sofiyivka_line індекси вершин — таблиця=[0, 1, 2], GeoJSON=0..2
+[PASS] XLSX: road_usivka_sofiyivka_line[0] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_sofiyivka_line[0] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_sofiyivka_line[0] UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_usivka_sofiyivka_line[0] UTM Northing (EPSG:32636) — |Δ|=9.31322574615e-10, допуск=0.02
+[FAIL] XLSX: road_usivka_sofiyivka_line[0] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_line[0] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_line[0] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_line[0] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_sofiyivka_line[1] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_sofiyivka_line[1] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_sofiyivka_line[1] UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_usivka_sofiyivka_line[1] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_sofiyivka_line[1] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_line[1] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_line[1] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_line[1] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_sofiyivka_line[2] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_sofiyivka_line[2] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_sofiyivka_line[2] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_usivka_sofiyivka_line[2] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_sofiyivka_line[2] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_line[2] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_line[2] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_sofiyivka_line[2] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_cherevky_line індекси вершин — таблиця=[0, 1, 2, 3, 4], GeoJSON=0..4
+[PASS] XLSX: road_usivka_cherevky_line[0] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_line[0] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_line[0] UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_usivka_cherevky_line[0] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_cherevky_line[0] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[0] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[0] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[0] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_cherevky_line[1] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_line[1] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_line[1] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_usivka_cherevky_line[1] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_cherevky_line[1] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[1] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[1] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[1] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_cherevky_line[2] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_line[2] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_line[2] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_usivka_cherevky_line[2] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_cherevky_line[2] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[2] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[2] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[2] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_cherevky_line[3] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_line[3] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_line[3] UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_usivka_cherevky_line[3] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_cherevky_line[3] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[3] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[3] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[3] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_cherevky_line[4] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_line[4] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_cherevky_line[4] UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_usivka_cherevky_line[4] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_cherevky_line[4] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[4] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[4] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_cherevky_line[4] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_staryi_bykiv_line індекси вершин — таблиця=[0, 1, 2, 3], GeoJSON=0..3
+[PASS] XLSX: road_usivka_staryi_bykiv_line[0] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_line[0] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_line[0] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_usivka_staryi_bykiv_line[0] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[0] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[0] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[0] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[0] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_staryi_bykiv_line[1] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_line[1] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_line[1] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_usivka_staryi_bykiv_line[1] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[1] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[1] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[1] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[1] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_staryi_bykiv_line[2] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_line[2] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_line[2] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_usivka_staryi_bykiv_line[2] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[2] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[2] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[2] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[2] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_usivka_staryi_bykiv_line[3] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_line[3] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_usivka_staryi_bykiv_line[3] UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_usivka_staryi_bykiv_line[3] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[3] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[3] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[3] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_usivka_staryi_bykiv_line[3] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_dam3_corridor_line індекси вершин — таблиця=[0, 1, 2], GeoJSON=0..2
+[PASS] XLSX: road_dam3_corridor_line[0] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam3_corridor_line[0] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam3_corridor_line[0] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_dam3_corridor_line[0] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_dam3_corridor_line[0] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam3_corridor_line[0] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam3_corridor_line[0] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam3_corridor_line[0] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_dam3_corridor_line[1] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam3_corridor_line[1] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam3_corridor_line[1] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_dam3_corridor_line[1] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_dam3_corridor_line[1] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam3_corridor_line[1] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam3_corridor_line[1] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam3_corridor_line[1] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_dam3_corridor_line[2] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam3_corridor_line[2] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam3_corridor_line[2] UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_dam3_corridor_line[2] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_dam3_corridor_line[2] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam3_corridor_line[2] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam3_corridor_line[2] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam3_corridor_line[2] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_staryi_bykiv_nova_basan_line індекси вершин — таблиця=[0, 1, 2], GeoJSON=0..2
+[PASS] XLSX: road_staryi_bykiv_nova_basan_line[0] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_staryi_bykiv_nova_basan_line[0] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_staryi_bykiv_nova_basan_line[0] UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_staryi_bykiv_nova_basan_line[0] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_line[0] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_line[0] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_line[0] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_line[0] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_staryi_bykiv_nova_basan_line[1] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_staryi_bykiv_nova_basan_line[1] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_staryi_bykiv_nova_basan_line[1] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_staryi_bykiv_nova_basan_line[1] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_line[1] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_line[1] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_line[1] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_line[1] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_staryi_bykiv_nova_basan_line[2] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_staryi_bykiv_nova_basan_line[2] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_staryi_bykiv_nova_basan_line[2] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_staryi_bykiv_nova_basan_line[2] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_line[2] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_line[2] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_line[2] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_staryi_bykiv_nova_basan_line[2] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_dam1_corridor_line індекси вершин — таблиця=[0, 1, 2, 3], GeoJSON=0..3
+[PASS] XLSX: road_dam1_corridor_line[0] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam1_corridor_line[0] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam1_corridor_line[0] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_dam1_corridor_line[0] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_dam1_corridor_line[0] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam1_corridor_line[0] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam1_corridor_line[0] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam1_corridor_line[0] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_dam1_corridor_line[1] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam1_corridor_line[1] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam1_corridor_line[1] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_dam1_corridor_line[1] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_dam1_corridor_line[1] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam1_corridor_line[1] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam1_corridor_line[1] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam1_corridor_line[1] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_dam1_corridor_line[2] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam1_corridor_line[2] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam1_corridor_line[2] UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_dam1_corridor_line[2] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_dam1_corridor_line[2] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam1_corridor_line[2] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam1_corridor_line[2] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam1_corridor_line[2] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_dam1_corridor_line[3] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam1_corridor_line[3] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam1_corridor_line[3] UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_dam1_corridor_line[3] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_dam1_corridor_line[3] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam1_corridor_line[3] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam1_corridor_line[3] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam1_corridor_line[3] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_dam2_corridor_line індекси вершин — таблиця=[0, 1, 2], GeoJSON=0..2
+[PASS] XLSX: road_dam2_corridor_line[0] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam2_corridor_line[0] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam2_corridor_line[0] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_dam2_corridor_line[0] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_dam2_corridor_line[0] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam2_corridor_line[0] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam2_corridor_line[0] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam2_corridor_line[0] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_dam2_corridor_line[1] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam2_corridor_line[1] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam2_corridor_line[1] UTM Easting (EPSG:32636) — |Δ|=5.82076609135e-11, допуск=0.02
+[PASS] XLSX: road_dam2_corridor_line[1] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_dam2_corridor_line[1] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam2_corridor_line[1] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam2_corridor_line[1] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam2_corridor_line[1] z_local (м) — некоректне або відсутнє число: None
+[PASS] XLSX: road_dam2_corridor_line[2] longitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam2_corridor_line[2] latitude — |Δ|=0, допуск=1e-09
+[PASS] XLSX: road_dam2_corridor_line[2] UTM Easting (EPSG:32636) — |Δ|=0, допуск=0.02
+[PASS] XLSX: road_dam2_corridor_line[2] UTM Northing (EPSG:32636) — |Δ|=0, допуск=0.02
+[FAIL] XLSX: road_dam2_corridor_line[2] ΔE (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam2_corridor_line[2] ΔN (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam2_corridor_line[2] x_local (м) — некоректне або відсутнє число: None
+[FAIL] XLSX: road_dam2_corridor_line[2] z_local (м) — некоректне або відсутнє число: None
+[FAIL] CSV і XLSX мають однакові ключі рядків — лише CSV=0; лише XLSX=2
+[FAIL] Значення CSV і XLSX збігаються — розбіжностей: 220; перші: [(('road_usivka_staryi_bykiv_pt0_usivka_north', 'Point', None), 'ΔE (м)', '-608.7675046884688', None), (('road_usivka_staryi_bykiv_pt0_usivka_north', 'Point', None), 'ΔN (м)', '926.396711781621', None), (('road_usivka_staryi_bykiv_pt0_usivka_north', 'Point', None), 'x_local (м)', '-243.50700187538752', None)]
+------------------------------------------------
+PASS: 698 | FAIL: 224 | WARN: 3
+RESULT: FAIL — do not use this package as validated.
+================================================
+
+Звіт збережено: E:\Usivka3D\Usivka3D\Assets\RoadNetwork_Data\Usivka3D_validation_report.txt
+PS E:\Usivka3D\Usivka3D\Assets\RoadNetwork_Data>

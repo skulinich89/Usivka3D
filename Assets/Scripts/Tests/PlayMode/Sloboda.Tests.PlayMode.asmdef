@@ -1,0 +1,1 @@
+{ "name": "Sloboda.Tests.PlayMode", "references": ["Sloboda.Core","Sloboda.Game","Unity.InputSystem","UnityEngine.TestRunner","UnityEditor.TestRunner"], "optionalUnityReferences": [], "overrideReferences": true, "precompiledReferences": ["nunit.framework.dll"], "autoReferenced": false, "defineConstraints": ["UNITY_INCLUDE_TESTS"] }
