@@ -30,3 +30,5 @@ Thumbs.db
 # Local secrets
 Assets/StreamingAssets/gemini_config.json
 Assets/StreamingAssets/gemini_config.json.meta
+# Local StreamingAssets (API keys and private data)
+/Assets/StreamingAssets/
