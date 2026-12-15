@@ -199,7 +199,15 @@ namespace Sloboda.Game
             if (!P.Holding("fishing_rod")) { G.StartFishing(); return; }
             bool river = Physics.RaycastAll(cam.transform.position, cam.transform.forward, 12, ~0, QueryTriggerInteraction.Collide)
                 .Any(h => h.collider.GetComponentInParent<StationView>() is { kind: StationKind.Fishing });
-            if (transform.position.z >= 26 || river) G.StartFishing();
+
+            Terrain t = Terrain.activeTerrain;
+            bool onTerrain = t != null && t.terrainData != null &&
+                             transform.position.x >= t.transform.position.x &&
+                             transform.position.x <= t.transform.position.x + t.terrainData.size.x &&
+                             transform.position.z >= t.transform.position.z &&
+                             transform.position.z <= t.transform.position.z + t.terrainData.size.z;
+
+            if (onTerrain || river) G.StartFishing();
             else G.Events.Notify("Підійдіть до причалу на річці, щоб закинути вудку!");
         }
 

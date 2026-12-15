@@ -2,14 +2,16 @@ using UnityEngine;
 
 namespace Sloboda.Game
 {
-    /// <summary>The shape of the land. Map coordinates are the original game's: village around 0,0, river at z=46, forest to the east.</summary>
+    /// <summary>The shape of the land expanded to 8200x8200m for Supiy floodplain and settlements.</summary>
     public static class Land
     {
-        public const float Size = 720, MinX = 110 - 360, MinZ = -120 - 360, Base = -6, Range = 60;
-        public const float RiverZ = 46, WaterY = -.45f;
+        public const float Size = 8200f, HalfSize = Size * 0.5f; // 4100m
+        public const float MinX = -HalfSize, MinZ = -HalfSize, Base = -6f, Range = 60f;
+        public const float RiverZ = 46f, WaterY = -.45f;
         public static readonly Vector3 Spawn = new(0, .2f, -16), Camp = new(265, 0, -272);
-        /// <summary>Walkable area: x, z min/max. The river closes the north.</summary>
-        public static readonly Rect Bounds = Rect.MinMaxRect(-98, -328, 318, 46);
+
+        /// <summary>Walkable area expanded to 8200x8200m (X: -4100..4100, Z: -4100..4100).</summary>
+        public static readonly Rect Bounds = Rect.MinMaxRect(-HalfSize, -HalfSize, HalfSize, HalfSize);
 
         public static readonly Vector2[][] Paths =
         {
@@ -51,7 +53,7 @@ namespace Sloboda.Game
             h *= Smooth(9, 18, Vector2.Distance(new(x, z), new(136, -24)));
             h *= Smooth(12, 24, Vector2.Distance(new(x, z), new(Camp.x, Camp.z)));
             // rim of hills around the playable land
-            float edge = Mathf.Max(Bounds.xMin - x, x - Bounds.xMax, Bounds.yMin - z);
+            float edge = Mathf.Max(Bounds.xMin - x, x - Bounds.xMax, Bounds.yMin - z, z - Bounds.yMax);
             // ...but the river still flows out between them
             float d = Mathf.Abs(z + Mathf.Sin(x * .03f) * .8f - RiverZ);
             h += Smooth(-4, 90, edge) * (8 + Noise(x, z, .016f, 9) * 30) * Smooth(9, 45, d);
