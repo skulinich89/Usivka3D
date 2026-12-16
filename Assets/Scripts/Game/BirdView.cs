@@ -8,7 +8,11 @@ namespace Sloboda.Game
     public sealed class BirdView : ThingView
     {
         public Transform head, legL, legR;
-        static readonly Rect run = Rect.MinMaxRect(-13.1f, 10.8f, -2.9f, 20.6f);
+        static readonly Rect run = UsivkaWorld.ToNew(Rect.MinMaxRect(-13.1f, 10.8f, -2.9f, 20.6f));
+        static readonly float coopMinX = -10.5f + UsivkaWorld.Shift.x;
+        static readonly float coopMaxX = -5.5f + UsivkaWorld.Shift.x;
+        static readonly float coopFrontZ = 11.5f + UsivkaWorld.Shift.y;
+        static readonly float coopClearZ = 12f + UsivkaWorld.Shift.y;
         Vector3 goal;
         float wait, phase;
         Quaternion headRest;
@@ -34,7 +38,9 @@ namespace Sloboda.Game
             if (to.magnitude > .15f)
             {
                 transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(to), dt * 6);
-                transform.position += to.normalized * (dt * .9f);
+                Vector3 nextPos = transform.position + to.normalized * (dt * .9f);
+                nextPos.y = UsivkaWorld.GroundY(nextPos.x, nextPos.z);
+                transform.position = nextPos;
                 float s = Mathf.Sin(phase * 16) * 35;
                 legL.localRotation = Quaternion.Euler(s, 0, 0);
                 legR.localRotation = Quaternion.Euler(-s, 0, 0);
@@ -46,9 +52,11 @@ namespace Sloboda.Game
             head.localRotation = headRest * Quaternion.Euler(peck, 0, 0);
             if ((wait -= dt) > 0) return;
             wait = Random.Range(1.5f, 5);
-            goal = new Vector3(Mathf.Clamp(transform.position.x + Random.Range(-2.5f, 2.5f), run.xMin, run.xMax), transform.position.y, Mathf.Clamp(transform.position.z + Random.Range(-2.5f, 2.5f), run.yMin, run.yMax));
+            float gx = Mathf.Clamp(transform.position.x + Random.Range(-2.5f, 2.5f), run.xMin, run.xMax);
+            float gz = Mathf.Clamp(transform.position.z + Random.Range(-2.5f, 2.5f), run.yMin, run.yMax);
             // the hen-house itself
-            if (goal.x > -10.5f && goal.x < -5.5f && goal.z < 11.5f) goal.z = 12;
+            if (gx > coopMinX && gx < coopMaxX && gz < coopFrontZ) gz = coopClearZ;
+            goal = new Vector3(gx, UsivkaWorld.GroundY(gx, gz), gz);
         }
     }
 }

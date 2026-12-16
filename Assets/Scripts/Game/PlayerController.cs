@@ -11,6 +11,10 @@ namespace Sloboda.Game
     public sealed class PlayerController : MonoBehaviour
     {
         const float Reach = 8.5f, NearReach = 5.5f, UseCooldown = .45f;
+        static readonly Rect HensSoundZone = UsivkaWorld.ToNew(Rect.MinMaxRect(-13.5f, 10f, -2.5f, 21.2f));
+        static readonly Rect CowsSoundZone = UsivkaWorld.ToNew(Rect.MinMaxRect(-31.5f, -5.5f, -18f, 12.5f));
+        static readonly Vector2 CluckSoundXZ = UsivkaWorld.ToNew(new Vector2(-8f, 15.7f));
+        static readonly Vector2 MooSoundXZ = UsivkaWorld.ToNew(new Vector2(-24.5f, 4f));
         public Camera cam;
         public ViewModel hands;
         public float lookSpeed = .09f;
@@ -126,10 +130,19 @@ namespace Sloboda.Game
         void PenSounds()
         {
             var p = transform.position;
-            bool hens = p.x > -13.5f && p.x < -2.5f && p.z > 10 && p.z < 21.2f, cows = p.x > -31.5f && p.x < -18 && p.z > -5.5f && p.z < 12.5f;
+            bool hens = p.x > HensSoundZone.xMin && p.x < HensSoundZone.xMax && p.z > HensSoundZone.yMin && p.z < HensSoundZone.yMax;
+            bool cows = p.x > CowsSoundZone.xMin && p.x < CowsSoundZone.xMax && p.z > CowsSoundZone.yMin && p.z < CowsSoundZone.yMax;
             penSound -= Time.deltaTime;
-            if (hens && !inHens && penSound < 0) { penSound = 10; R.sound.Play("cluck", new Vector3(-8, .5f, 15.7f), .8f); }
-            if (cows && !inCows && penSound < 0) { penSound = 10; R.sound.Play("moo", new Vector3(-24.5f, 1, 4), .55f); }
+            if (hens && !inHens && penSound < 0)
+            {
+                penSound = 10;
+                R.sound.Play("cluck", new Vector3(CluckSoundXZ.x, UsivkaWorld.GroundY(CluckSoundXZ.x, CluckSoundXZ.y) + .5f, CluckSoundXZ.y), .8f);
+            }
+            if (cows && !inCows && penSound < 0)
+            {
+                penSound = 10;
+                R.sound.Play("moo", new Vector3(MooSoundXZ.x, UsivkaWorld.GroundY(MooSoundXZ.x, MooSoundXZ.y) + 1f, MooSoundXZ.y), .55f);
+            }
             inHens = hens;
             inCows = cows;
         }

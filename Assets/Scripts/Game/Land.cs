@@ -8,7 +8,19 @@ namespace Sloboda.Game
         public const float Size = 8200f, HalfSize = Size * 0.5f; // 4100m
         public const float MinX = -HalfSize, MinZ = -HalfSize, Base = -6f, Range = 60f;
         public const float RiverZ = 46f, WaterY = -.45f;
-        public static readonly Vector3 Spawn = new(0, .2f, -16), Camp = new(265, 0, -272);
+        private static readonly Vector3 LegacySpawn = new(0f, .2f, -16f);
+
+        public static Vector3 Spawn
+        {
+            get
+            {
+                Vector3 p = UsivkaWorld.ToNew(LegacySpawn);
+                p.y = UsivkaWorld.GroundY(p.x, p.z) + LegacySpawn.y;
+                return p;
+            }
+        }
+
+        public static readonly Vector3 Camp = new(265, 0, -272);
 
         /// <summary>Walkable area expanded to 8200x8200m (X: -4100..4100, Z: -4100..4100).</summary>
         public static readonly Rect Bounds = Rect.MinMaxRect(-HalfSize, -HalfSize, HalfSize, HalfSize);
@@ -43,7 +55,9 @@ namespace Sloboda.Game
             return best;
         }
 
-        public static float Height(float x, float z)
+        public static float Height(float x, float z) => UsivkaWorld.GroundY(x, z);
+
+        internal static float LegacyHeight(float x, float z)
         {
             float wild = Smooth(105, 135, x) * (1 - Smooth(22, 36, z));
             float h = wild * (Noise(x, z, .022f) * 4.5f - 1.2f + Noise(x, z, .08f, 50) * .8f);

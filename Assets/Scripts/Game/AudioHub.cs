@@ -10,6 +10,11 @@ namespace Sloboda.Game
     /// </summary>
     public sealed class AudioHub : MonoBehaviour
     {
+        public const bool RiverAudioEnabled = false;
+        static readonly float ForestMinX = 108f + UsivkaWorld.Shift.x;
+        static readonly Vector2 IndoorCenter = UsivkaWorld.ToNew(new Vector2(-18f, -28f));
+        static readonly Vector2 RoosterXZ = UsivkaWorld.ToNew(new Vector2(-8f, 15.7f));
+
         public AudioClip[] clips;
         public float master = .85f, sfx = .85f, music = .3f, steps = .5f, nature = .6f;
         public bool musicOn = true;
@@ -154,10 +159,10 @@ namespace Sloboda.Game
             var at = GameRoot.I.player.transform.position;
             float h = G.Clock.Hour;
             var season = G.Clock.Season;
-            bool winter = season == Season.Winter, forest = at.x > 108;
+            bool winter = season == Season.Winter, forest = at.x > ForestMinX;
             float day = Mathf.Clamp01(Mathf.Min(h - 4.5f, 20.5f - h)), night = Mathf.Clamp01(Mathf.Max(h - 20, 5 - h));
             // quieter behind walls
-            float walls = Mathf.Abs(at.x + 18) < 3.8f && Mathf.Abs(at.z + 28) < 3.8f ? .3f : 1;
+            float walls = Mathf.Abs(at.x - IndoorCenter.x) < 3.8f && Mathf.Abs(at.z - IndoorCenter.y) < 3.8f ? .3f : 1f;
             float level = master * nature * walls, dry = 1 - wet * .8f;
 
             void Fade(AudioSource s, float v) => s.volume = Mathf.MoveTowards(s.volume, v, dt * .25f);
@@ -165,10 +170,24 @@ namespace Sloboda.Game
             Fade(crickets, winter || season == Season.Autumn ? 0 : level * night * dry * .8f);
             Fade(wind, level * (.22f + (winter ? .35f : season == Season.Autumn ? .2f : 0) + wet * .25f + (forest ? .1f : 0)));
             Fade(rain, level * wet * .9f);
-            Fade(river, winter ? 0 : level * Mathf.Pow(Mathf.Clamp01(1 - (Mathf.Abs(Land.RiverZ - at.z) - 8) / 32), 2) * .8f);
+            float riverTarget = 0f;
+#pragma warning disable CS0162
+            if (RiverAudioEnabled && !winter)
+            {
+                riverTarget = level * Mathf.Pow(Mathf.Clamp01(1 - (Mathf.Abs(Land.RiverZ - at.z) - 8) / 32), 2) * .8f;
+            }
+#pragma warning restore CS0162
+            Fade(river, riverTarget);
 
             // the rooster at first light, and on spring and summer nights a nightingale across the river
-            if (h > 5.4f && h < 6.2f) { if (!crowed) { crowed = true; Play("rooster", new Vector3(-8, 1, 15.7f), .9f); } }
+            if (h > 5.4f && h < 6.2f)
+            {
+                if (!crowed)
+                {
+                    crowed = true;
+                    Play("rooster", new Vector3(RoosterXZ.x, UsivkaWorld.GroundY(RoosterXZ.x, RoosterXZ.y) + 1f, RoosterXZ.y), .9f);
+                }
+            }
             else crowed = false;
             if (night > .5f && wet < .1f && season is Season.Spring or Season.Summer && (nightingale -= dt) < 0)
             {

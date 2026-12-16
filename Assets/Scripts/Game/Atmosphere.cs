@@ -20,19 +20,45 @@ namespace Sloboda.Game
         float snowCover, gloom, wet, fogginess, flash;
         Color seasonTint;
         bool snowLayers;
+        bool terrainLayersSwapped;
         GameModel G => GameRoot.I.Model;
 
+        static readonly Vector2 IndoorCenter = UsivkaWorld.ToNew(new Vector2(-18f, -28f));
+
         static Color C(int r, int g, int b) => new Color32((byte)r, (byte)g, (byte)b, 255);
+
+        static bool HasValidLayers(TerrainLayer[] layers)
+        {
+            if (layers == null || layers.Length == 0) return false;
+            for (int i = 0; i < layers.Length; i++)
+            {
+                if (layers[i] == null) return false;
+            }
+            return true;
+        }
+
+        void RestoreTerrainLayers()
+        {
+            if (terrainLayersSwapped && terrain != null && terrain.terrainData != null && HasValidLayers(summer))
+            {
+                terrain.terrainData.terrainLayers = summer;
+                terrainLayersSwapped = false;
+            }
+        }
 
         void Start()
         {
             terrain = GameRoot.I.terrain;
             skyCopy = new Material(sky);
             RenderSettings.skybox = skyCopy;
-            summerCopy = new TerrainLayer[summer.Length];
-            for (int i = 0; i < summer.Length; i++) summerCopy[i] = Instantiate(summer[i]);
-            terrain.terrainData.terrainLayers = summerCopy;
-            Shader.SetGlobalVector("_SlobodaIndoor", new Vector4(-18, -28, 3.75f, 3.75f));
+            if (terrain != null && terrain.terrainData != null && HasValidLayers(summer) && HasValidLayers(winter))
+            {
+                summerCopy = new TerrainLayer[summer.Length];
+                for (int i = 0; i < summer.Length; i++) summerCopy[i] = Instantiate(summer[i]);
+                terrain.terrainData.terrainLayers = summerCopy;
+                terrainLayersSwapped = true;
+            }
+            Shader.SetGlobalVector("_SlobodaIndoor", new Vector4(IndoorCenter.x, IndoorCenter.y, 3.75f, 3.75f));
             rain = Fall("Rain", 2600, 1.1f, 22, new Vector3(.03f, 1.1f, 1), C(190, 205, 220) * new Color(1, 1, 1, .5f), particle, true);
             snow = Fall("Snow", 700, 7, 2.2f, Vector3.one * .07f, new Color(1, 1, 1, .9f), puff, false);
             hit = Burst("Hit", C(150, 24, 20), .09f, 2.2f);
@@ -42,10 +68,20 @@ namespace Sloboda.Game
             Snap();
         }
 
+        void OnDisable()
+        {
+            RestoreTerrainLayers();
+        }
+
+        void OnApplicationQuit()
+        {
+            RestoreTerrainLayers();
+        }
+
         void OnDestroy()
         {
             // the terrain asset is shared with the editor, so put its own layers back
-            if (terrain) terrain.terrainData.terrainLayers = summer;
+            RestoreTerrainLayers();
             Shader.SetGlobalFloat("_SlobodaSnow", 0);
             Shader.SetGlobalFloat("_SlobodaNight", 0);
         }
@@ -62,17 +98,26 @@ namespace Sloboda.Game
         {
             var s = G.Clock.Season;
             if (now) seasonTint = TintOf(s);
-            summerCopy[0].diffuseRemapMax = s switch
+            if (summerCopy != null && summerCopy.Length > 0 && summerCopy[0] != null)
             {
-                Core.Season.Spring => new Color(.56f, .78f, .32f),
-                Core.Season.Autumn => new Color(.80f, .66f, .34f),
-                _ => new Color(.52f, .70f, .30f),
-            };
+                summerCopy[0].diffuseRemapMax = s switch
+                {
+                    Core.Season.Spring => new Color(.56f, .78f, .32f),
+                    Core.Season.Autumn => new Color(.80f, .66f, .34f),
+                    _ => new Color(.52f, .70f, .30f),
+                };
+            }
             bool w = s == Core.Season.Winter;
-            if (w != snowLayers) terrain.terrainData.terrainLayers = w ? winter : summerCopy;
+            if (w != snowLayers && terrainLayersSwapped && terrain != null && terrain.terrainData != null && HasValidLayers(winter) && HasValidLayers(summerCopy))
+            {
+                terrain.terrainData.terrainLayers = w ? winter : summerCopy;
+            }
             snowLayers = w;
-            terrain.drawTreesAndFoliage = !w;
-            terrain.detailObjectDensity = w ? 0 : s == Core.Season.Autumn ? .75f : 1;
+            if (terrain != null)
+            {
+                terrain.drawTreesAndFoliage = !w;
+                terrain.detailObjectDensity = w ? 0 : s == Core.Season.Autumn ? .75f : 1;
+            }
         }
 
         /// <summary>Jump straight to the current season and weather instead of fading.</summary>

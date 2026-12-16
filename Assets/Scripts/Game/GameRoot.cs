@@ -19,7 +19,15 @@ namespace Sloboda.Game
         public ThingView chicken, chick, egg, dirt, manure;
 
         public GameModel Model { get; private set; }
-        static readonly Vector3[] hens = { new(-10.5f, 0, 14), new(-5.5f, 0, 14.3f), new(-10.2f, 0, 18), new(-5.8f, 0, 18.3f) };
+        static readonly Vector3[] hens =
+        {
+            UsivkaWorld.ToNew(new Vector3(-10.5f, 0f, 14f)),
+            UsivkaWorld.ToNew(new Vector3(-5.5f, 0f, 14.3f)),
+            UsivkaWorld.ToNew(new Vector3(-10.2f, 0f, 18f)),
+            UsivkaWorld.ToNew(new Vector3(-5.8f, 0f, 18.3f)),
+        };
+        static readonly Vector2 coopDirtPos = UsivkaWorld.ToNew(new Vector2(-10f, 13f));
+        static readonly Vector2 eggPos = UsivkaWorld.ToNew(new Vector2(-11.2f, 11.5f));
 
         /// <summary>Menus stop the world, as in the original.</summary>
         public bool Paused => hud.MenuOpen;
@@ -37,8 +45,8 @@ namespace Sloboda.Game
         void Start()
         {
             foreach (var h in hens) Spawn(new Chicken(Model) { X = h.x, Z = h.z });
-            Spawn(new CoopDirt(Model) { X = -10, Z = 13 });
-            Spawn(new Egg(Model) { X = -11.2f, Z = 11.5f });
+            Spawn(new CoopDirt(Model) { X = coopDirtPos.x, Z = coopDirtPos.y });
+            Spawn(new Egg(Model) { X = eggPos.x, Z = eggPos.y });
             foreach (var c in FindObjectsByType<CowView>())
                 Spawn(new Manure(Model) { X = c.transform.position.x + .8f, Z = c.transform.position.z - .9f });
             Model.Events.InventoryChanged();
@@ -54,9 +62,7 @@ namespace Sloboda.Game
 
         public Vector3 Ground(float x, float z)
         {
-            var p = new Vector3(x, 0, z);
-            p.y = terrain.SampleHeight(p) + terrain.transform.position.y;
-            return p;
+            return new Vector3(x, UsivkaWorld.GroundY(x, z), z);
         }
 
         void Update()
