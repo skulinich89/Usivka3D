@@ -9,6 +9,13 @@ public static class FixTreesNow
         "дерев", "сосн", "дуб", "берез", "ялин", "акац", "верб", "вільх", "осик", "клен", "дрова"
     };
 
+    private static readonly string[] ExcludedLegacyContainerNames =
+    {
+        "Forest_LegacyRim",
+        "Legacy_River_Archive",
+        "Legacy_River_SkyBirds"
+    };
+
     [MenuItem("Usivka3D/Fix All Floating Trees Now")]
     public static void FixNow()
     {
@@ -35,6 +42,8 @@ public static class FixTreesNow
 
         int movedCount = 0;
         int checkedCount = 0;
+        int skippedLegacyCount = 0;
+        int skippedInactiveCount = 0;
 
         Undo.IncrementCurrentGroup();
         int undoGroup = Undo.GetCurrentGroup();
@@ -44,6 +53,18 @@ public static class FixTreesNow
         {
             if (t == null || t == terrain.transform || t == forestRoot)
             {
+                continue;
+            }
+
+            if (IsExcludedLegacy(t))
+            {
+                skippedLegacyCount++;
+                continue;
+            }
+
+            if (!t.gameObject.activeInHierarchy)
+            {
+                skippedInactiveCount++;
                 continue;
             }
 
@@ -79,7 +100,10 @@ public static class FixTreesNow
 
         Undo.CollapseUndoOperations(undoGroup);
 
-        Debug.Log($"[FixTreesNow] Перевірено {checkedCount} об'єктів дерев, переміщено {movedCount} на висоту Terrain ({terrain.name}).");
+        Debug.Log(
+            $"[FixTreesNow] Перевірено {checkedCount} об'єктів дерев, переміщено {movedCount} на висоту Terrain ({terrain.name}). " +
+            $"Пропущено: legacy={skippedLegacyCount}, неактивних={skippedInactiveCount}."
+        );
     }
 
     private static Transform FindForestRoot()
@@ -102,8 +126,32 @@ public static class FixTreesNow
         return null;
     }
 
+    private static bool IsExcludedLegacy(Transform target)
+    {
+        Transform current = target;
+        while (current != null)
+        {
+            for (int i = 0; i < ExcludedLegacyContainerNames.Length; i++)
+            {
+                if (string.Equals(current.name, ExcludedLegacyContainerNames[i], System.StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            current = current.parent;
+        }
+
+        return false;
+    }
+
     private static bool IsTreeCandidate(Transform target, Transform forestRoot)
     {
+        if (target == null || IsExcludedLegacy(target) || !target.gameObject.activeInHierarchy)
+        {
+            return false;
+        }
+
         if (forestRoot != null && target.IsChildOf(forestRoot) && target != forestRoot)
         {
             return true;
