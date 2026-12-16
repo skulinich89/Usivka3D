@@ -46,6 +46,13 @@ public static class TreeGroundFixMenu
     [MenuItem("Usivka3D/Snap Trees To Terrain")]
     public static void SnapTrees()
     {
+#pragma warning disable CS0162
+#if !USIVKA_ALLOW_LEGACY_TOOLS
+        EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+            "Цей інструмент може знищити D04/D05A. Деталі: D05D1_Safeguards_Report.md",
+            "OK");
+        return;
+#endif
         var terrain = UnityEngine.Object.FindObjectsByType<Terrain>(FindObjectsInactive.Include)
             .FirstOrDefault(t => t.terrainData != null);
         if (terrain == null)
@@ -76,5 +83,6 @@ public static class TreeGroundFixMenu
         }
 
         Debug.Log($"[TreeFix] Snapped {moved} of {trees.Length} tree/timber objects to terrain.");
+#pragma warning restore CS0162
     }
 }

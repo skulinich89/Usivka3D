@@ -184,6 +184,13 @@ public static class FixBushesNow
     [MenuItem(FixMenuPath)]
     public static void FixNow()
     {
+#pragma warning disable CS0162
+#if !USIVKA_D05B_DONE
+        EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+            "FixBushesNow заблоковано до завершення D05B (потрібен define USIVKA_D05B_DONE). Деталі: D05D1_Safeguards_Report.md",
+            "OK");
+        return;
+#endif
         if (Application.isPlaying)
         {
             Debug.LogWarning($"{LogPrefix} Вийди з режиму Play перед запуском виправлення кущів.");
@@ -254,11 +261,19 @@ public static class FixBushesNow
                 "на дочірніх об'єктах (Mesh/Visual/BushFlowers). Скрипт навмисно перемістив лише кореневий GameObject куща. " +
                 $"Щоб обнулити збитий localPosition.y на дочірніх частинах кущів, запусти '{RepairNestedMenuPath}'.");
         }
+#pragma warning restore CS0162
     }
 
     [MenuItem(RepairNestedMenuPath)]
     public static void RepairNestedChildOffsets()
     {
+#pragma warning disable CS0162
+#if !USIVKA_D05B_DONE
+        EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+            "FixBushesNow заблоковано до завершення D05B (потрібен define USIVKA_D05B_DONE). Деталі: D05D1_Safeguards_Report.md",
+            "OK");
+        return;
+#endif
         if (Application.isPlaying)
         {
             Debug.LogWarning($"{LogPrefix} Вийди з режиму Play перед відновленням дочірніх об'єктів кущів.");
@@ -342,6 +357,7 @@ public static class FixBushesNow
             $"{LogPrefix} Відновлено localPosition.y = 0 для {repairedChildren} вкладених об'єктів " +
             $"у {repairedBushes} із {result.ConfirmedBushes.Count} однозначних кущів " +
             $"(неоднозначних пропущено: {result.AmbiguousObjects.Count}).");
+#pragma warning restore CS0162
     }
 
     private static bool TryGetTerrains(out Terrain[] validTerrains, out Terrain defaultTerrain)

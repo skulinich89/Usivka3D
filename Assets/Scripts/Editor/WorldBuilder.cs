@@ -32,6 +32,13 @@ namespace Sloboda.EditorTools
         [MenuItem("Tools/Sloboda/Rebuild All")]
         public static void RebuildAll()
         {
+#pragma warning disable CS0162
+#if !USIVKA_ALLOW_LEGACY_TOOLS
+            EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+                "Цей інструмент може знищити D04/D05A. Деталі: D05D1_Safeguards_Report.md",
+                "OK");
+            return;
+#endif
             rng = new System.Random(2026);
             lamps.Clear();
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -69,6 +76,7 @@ namespace Sloboda.EditorTools
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
             Debug.Log("SLOBODA world built");
+#pragma warning restore CS0162
         }
 
         [MenuItem("Tools/Sloboda/Build Windows Player")]
@@ -86,7 +94,19 @@ namespace Sloboda.EditorTools
             if (Application.isBatchMode && r.summary.result != BuildResult.Succeeded) EditorApplication.Exit(1);
         }
 
-        public static void RebuildAndBuild() { RebuildAll(); BuildPlayer(); }
+        public static void RebuildAndBuild()
+        {
+#pragma warning disable CS0162
+#if !USIVKA_ALLOW_LEGACY_TOOLS
+            EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+                "Цей інструмент може знищити D04/D05A. Деталі: D05D1_Safeguards_Report.md",
+                "OK");
+            return;
+#endif
+            RebuildAll();
+            BuildPlayer();
+#pragma warning restore CS0162
+        }
 
         static void BankMeshes(IEnumerable<Mesh> meshes)
         {

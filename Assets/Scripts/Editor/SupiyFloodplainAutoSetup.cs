@@ -14,10 +14,32 @@ namespace Usivka3D.EditorTools
         [MenuItem("Usivka3D/Hydrology/Auto Configure & Apply Floodplain Relief")]
         public static void AutoConfigureAndApply()
         {
+#pragma warning disable CS0162
+#if !USIVKA_ALLOW_LEGACY_TOOLS
+            EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+                "Цей інструмент може знищити D04/D05A. Деталі: D05D1_Safeguards_Report.md",
+                "OK");
+            return;
+#endif
             Terrain terrain = UnityEngine.Object.FindAnyObjectByType<Terrain>();
             if (terrain == null || terrain.terrainData == null)
             {
                 Debug.LogError("[Usivka3D.Hydrology] Не знайдено активний Terrain з TerrainData у сцені.");
+                return;
+            }
+
+            string terrainAssetPath = AssetDatabase.GetAssetPath(terrain.terrainData);
+            string terrainAssetGuid = string.IsNullOrEmpty(terrainAssetPath)
+                ? string.Empty
+                : AssetDatabase.AssetPathToGUID(terrainAssetPath);
+            if (string.Equals(terrainAssetPath, "Assets/Generated/Terrain_Final_4097.asset", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(terrainAssetGuid, "7ca44a898daae4c46a5f3bdb41f42702", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(terrain.terrainData.name, "Terrain_Final_4097", StringComparison.OrdinalIgnoreCase))
+            {
+                EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+                    "Terrain_Final_4097.asset захищено від модифікації SetHeights навіть із USIVKA_ALLOW_LEGACY_TOOLS. Деталі: D05D1_Safeguards_Report.md",
+                    "OK");
+                Debug.LogError($"[Usivka3D.Hydrology] Заблоковано модифікацію захищеного TerrainData '{terrain.terrainData.name}' (path='{terrainAssetPath}', guid='{terrainAssetGuid}').");
                 return;
             }
 
@@ -64,6 +86,7 @@ namespace Usivka3D.EditorTools
             string report = InvokeApplyRelief(modifierComp);
             EditorUtility.SetDirty(modifierComp);
             Debug.Log($"[Usivka3D.Hydrology] {report}", modifierComp);
+#pragma warning restore CS0162
         }
 
         private static void PopulateCenterlineFromTerrain(SerializedObject so, Terrain terrain)

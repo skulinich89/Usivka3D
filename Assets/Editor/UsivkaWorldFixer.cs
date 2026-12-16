@@ -116,6 +116,13 @@ public static class UsivkaWorldFixer
     [MenuItem("Usivka3D/World Fixer/2. Ground All Trees (Raycast + Bounds)")]
     public static void GroundAllTrees()
     {
+#pragma warning disable CS0162
+#if !USIVKA_ALLOW_LEGACY_TOOLS
+        EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+            "Цей інструмент може знищити D04/D05A. Деталі: D05D1_Safeguards_Report.md",
+            "OK");
+        return;
+#endif
         var terrain = GetMainTerrain();
         var trees = UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include)
             .Where(IsTreeObject)
@@ -148,11 +155,19 @@ public static class UsivkaWorldFixer
         }
 
         Debug.Log($"[FixTrees] Adjusted {moved} of {trees.Length} tree objects.");
+#pragma warning restore CS0162
     }
 
     [MenuItem("Usivka3D/World Fixer/3. Expand NavMeshSurface To 8200x8200 & Bake")]
     public static void ExpandAndBakeNavMesh()
     {
+#pragma warning disable CS0162
+#if !USIVKA_ALLOW_LEGACY_TOOLS
+        EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+            "Цей інструмент може знищити D04/D05A. Деталі: D05D1_Safeguards_Report.md",
+            "OK");
+        return;
+#endif
         var surfaces = UnityEngine.Object.FindObjectsByType<NavMeshSurface>(FindObjectsInactive.Include);
         if (surfaces.Length == 0)
         {
@@ -169,11 +184,19 @@ public static class UsivkaWorldFixer
             s.BuildNavMesh();
             Debug.Log($"[FixNavMesh] Built NavMesh on '{s.name}' with size {s.size}.");
         }
+#pragma warning restore CS0162
     }
 
     [MenuItem("Usivka3D/World Fixer/4. Snap Agents To NavMesh (Radius 25m)")]
     public static void SnapAgentsWide()
     {
+#pragma warning disable CS0162
+#if !USIVKA_ALLOW_LEGACY_TOOLS
+        EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+            "Цей інструмент може знищити D04/D05A. Деталі: D05D1_Safeguards_Report.md",
+            "OK");
+        return;
+#endif
         var agents = UnityEngine.Object.FindObjectsByType<NavMeshAgent>(FindObjectsInactive.Include);
         int moved = 0;
         foreach (var ag in agents)
@@ -194,5 +217,6 @@ public static class UsivkaWorldFixer
             }
         }
         Debug.Log($"[FixAgents] Snapped {moved} of {agents.Length} agents.");
+#pragma warning restore CS0162
     }
 }

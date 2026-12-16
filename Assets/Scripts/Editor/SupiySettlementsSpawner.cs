@@ -29,6 +29,13 @@ namespace Usivka3D.EditorTools
         [MenuItem("Usivka3D/Hydrology/Spawn Floodplain Settlements")]
         public static void SpawnSettlements()
         {
+#pragma warning disable CS0162
+#if !USIVKA_ALLOW_LEGACY_TOOLS
+            EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+                "Цей інструмент може знищити D04/D05A. Деталі: D05D1_Safeguards_Report.md",
+                "OK");
+            return;
+#endif
             Terrain terrain = Object.FindAnyObjectByType<Terrain>();
             if (terrain == null || terrain.terrainData == null)
             {
@@ -76,6 +83,7 @@ namespace Usivka3D.EditorTools
 
             EditorUtility.SetDirty(root);
             Debug.Log($"[Usivka3D.Hydrology] Створено/оновлено {settlements.Length} поселень у '{root.name}' на рельєфі '{terrain.name}'.", root);
+#pragma warning restore CS0162
         }
 
         private static void PopulateVillageMarkersAndBuildings(

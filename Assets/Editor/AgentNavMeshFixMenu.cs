@@ -7,6 +7,13 @@ public static class AgentNavMeshFixMenu
     [MenuItem("Usivka3D/Snap Off-NavMesh Agents")]
     public static void SnapAgents()
     {
+#pragma warning disable CS0162
+#if !USIVKA_ALLOW_LEGACY_TOOLS
+        EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+            "Цей інструмент може знищити D04/D05A. Деталі: D05D1_Safeguards_Report.md",
+            "OK");
+        return;
+#endif
         var agents = Object.FindObjectsByType<NavMeshAgent>(FindObjectsInactive.Include);
         int snapped = 0;
 
@@ -30,5 +37,6 @@ public static class AgentNavMeshFixMenu
         }
 
         Debug.Log($"[AgentFix] Snapped {snapped} of {agents.Length} NavMeshAgents.");
+#pragma warning restore CS0162
     }
 }

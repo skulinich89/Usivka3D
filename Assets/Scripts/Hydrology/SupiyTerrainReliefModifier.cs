@@ -57,8 +57,44 @@ namespace Usivka3D.Hydrology
         [Range(0.05f, 1f)]
         private float blendStrength = 1f;
 
+        private static bool IsProtectedFinalTerrain(TerrainData data, out string assetPath, out string assetGuid)
+        {
+            assetPath = string.Empty;
+            assetGuid = string.Empty;
+            if (data == null)
+            {
+                return false;
+            }
+
+#if UNITY_EDITOR
+            assetPath = AssetDatabase.GetAssetPath(data) ?? string.Empty;
+            if (!string.IsNullOrEmpty(assetPath))
+            {
+                assetGuid = AssetDatabase.AssetPathToGUID(assetPath) ?? string.Empty;
+            }
+
+            if (string.Equals(assetPath, "Assets/Generated/Terrain_Final_4097.asset", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(assetGuid, "7ca44a898daae4c46a5f3bdb41f42702", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+#endif
+
+            return string.Equals(data.name, "Terrain_Final_4097", StringComparison.OrdinalIgnoreCase);
+        }
+
         public void ApplyReliefToTerrain(out string report)
         {
+#pragma warning disable CS0162
+#if !USIVKA_ALLOW_LEGACY_TOOLS
+            report = "Заблоковано (D05D-1): цей інструмент може знищити D04/D05A. Деталі: D05D1_Safeguards_Report.md";
+#if UNITY_EDITOR
+            EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+                "Цей інструмент може знищити D04/D05A. Деталі: D05D1_Safeguards_Report.md",
+                "OK");
+#endif
+            return;
+#endif
             if (targetTerrain == null || targetTerrain.terrainData == null)
             {
                 report = "Помилка: не призначено Target Terrain або відсутній TerrainData.";
@@ -84,6 +120,17 @@ namespace Usivka3D.Hydrology
             }
 
             TerrainData data = targetTerrain.terrainData;
+            if (IsProtectedFinalTerrain(data, out string protectedPath, out string protectedGuid))
+            {
+                report = $"Заблоковано (D05D-1): Terrain_Final_4097.asset захищено від SetHeights (path='{protectedPath}', guid='{protectedGuid}').";
+#if UNITY_EDITOR
+                EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+                    "Terrain_Final_4097.asset захищено від модифікації SetHeights навіть із USIVKA_ALLOW_LEGACY_TOOLS. Деталі: D05D1_Safeguards_Report.md",
+                    "OK");
+#endif
+                return;
+            }
+
             int res = data.heightmapResolution;
             Vector3 terrainPos = targetTerrain.transform.position;
             Vector3 terrainSize = data.size;
@@ -263,6 +310,12 @@ namespace Usivka3D.Hydrology
                 }
             }
 
+            if (IsProtectedFinalTerrain(data, out _, out _))
+            {
+                report = "Заблоковано (D05D-1): виклик SetHeights для Terrain_Final_4097.asset заборонено.";
+                return;
+            }
+
             data.SetHeights(xMinIdx, zMinIdx, heights);
 
 #if UNITY_EDITOR
@@ -273,6 +326,7 @@ namespace Usivka3D.Hydrology
                 $"Оновлено рельєф Terrain '{targetTerrain.name}' для стану '{profile.stateId}' " +
                 $"(fillRatio={fillRatio:0.00} [{profile.fillRatioProvenance}], " +
                 $"змінено точок={modifiedCells}, захищено біля переправ={protectedNearCrossingCells}).";
+#pragma warning restore CS0162
         }
 
         private List<Vector3> BuildSampledWorldCenterline(Vector3 terrainPos, int steps)

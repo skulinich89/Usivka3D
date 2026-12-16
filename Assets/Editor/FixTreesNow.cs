@@ -19,6 +19,13 @@ public static class FixTreesNow
     [MenuItem("Usivka3D/Fix All Floating Trees Now")]
     public static void FixNow()
     {
+#pragma warning disable CS0162
+#if !USIVKA_D05B_DONE
+        EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+            "FixTreesNow заблоковано до завершення D05B (потрібен define USIVKA_D05B_DONE). Деталі: D05D1_Safeguards_Report.md",
+            "OK");
+        return;
+#endif
         if (Application.isPlaying)
         {
             Debug.LogWarning("[FixTreesNow] Вийди з режиму Play перед запуском FixNow.");
@@ -104,6 +111,7 @@ public static class FixTreesNow
             $"[FixTreesNow] Перевірено {checkedCount} об'єктів дерев, переміщено {movedCount} на висоту Terrain ({terrain.name}). " +
             $"Пропущено: legacy={skippedLegacyCount}, неактивних={skippedInactiveCount}."
         );
+#pragma warning restore CS0162
     }
 
     private static Transform FindForestRoot()

@@ -15,6 +15,13 @@ namespace Usivka3D.EditorTools
         [MenuItem("Usivka3D/Hydrology/Expand Playable Bounds to 8200x8200m")]
         public static void ExpandPlayableBounds()
         {
+#pragma warning disable CS0162
+#if !USIVKA_ALLOW_LEGACY_TOOLS
+            EditorUtility.DisplayDialog("Заблоковано (D05D-1)",
+                "Цей інструмент може знищити D04/D05A. Деталі: D05D1_Safeguards_Report.md",
+                "OK");
+            return;
+#endif
             Terrain terrain = UnityEngine.Object.FindAnyObjectByType<Terrain>();
             Vector3 centerXZ = Vector3.zero;
             float minY = -200f;
@@ -102,6 +109,7 @@ namespace Usivka3D.EditorTools
                 $"рядків із потенційними межами у скриптах={matchedScriptLines}.",
                 terrain != null ? (UnityEngine.Object)terrain : null
             );
+#pragma warning restore CS0162
         }
 
         private static int ExpandSceneComponentBounds(Bounds targetBounds)
