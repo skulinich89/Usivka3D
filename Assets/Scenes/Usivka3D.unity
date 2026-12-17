@@ -71356,7 +71356,7 @@ Transform:
   m_GameObject: {fileID: 290478246}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3850, y: 5, z: 7720}
+  m_LocalPosition: {x: 0, y: 5, z: 4100.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -71381,7 +71381,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 8200, y: 40, z: 1}
+  m_Size: {x: 8202, y: 40, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &290546150
 GameObject:
@@ -90575,7 +90575,7 @@ Transform:
   m_GameObject: {fileID: 359469474}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3850, y: 5, z: -480}
+  m_LocalPosition: {x: 0, y: 5, z: -4100.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -90600,7 +90600,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 8200, y: 40, z: 1}
+  m_Size: {x: 8202, y: 40, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &359594529
 GameObject:
@@ -208934,7 +208934,7 @@ Transform:
   m_GameObject: {fileID: 783325500}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7950, y: 5, z: 3620}
+  m_LocalPosition: {x: 4100.5, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -208959,7 +208959,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 40, z: 8200}
+  m_Size: {x: 1, y: 40, z: 8202}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &783565838
 GameObject:
@@ -303999,7 +303999,7 @@ Transform:
   m_GameObject: {fileID: 1127944621}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -250, y: 5, z: 3620}
+  m_LocalPosition: {x: -4100.5, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -304024,7 +304024,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 40, z: 8200}
+  m_Size: {x: 1, y: 40, z: 8202}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1127951054
 GameObject:
@@ -513639,8 +513639,8 @@ MonoBehaviour:
   m_SerializedVersion: 0
   m_AgentTypeID: 0
   m_CollectObjects: 1
-  m_Size: {x: 8200, y: 120, z: 8200}
-  m_Center: {x: 3850, y: 0, z: 3620}
+  m_Size: {x: 600, y: 120, z: 600}
+  m_Center: {x: 800, y: 0, z: -350}
   m_LayerMask:
     serializedVersion: 2
     m_Bits: 4294967291
