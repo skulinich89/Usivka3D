@@ -11,7 +11,7 @@ namespace Sloboda.Game
     public sealed class PlayerController : MonoBehaviour
     {
         const float Reach = 8.5f, NearReach = 5.5f, UseCooldown = .45f;
-        static readonly Rect HensSoundZone = UsivkaWorld.ToNew(Rect.MinMaxRect(-13.5f, 10f, -2.5f, 21.2f));
+        static readonly Rect HensSoundZone = UsivkaWorld.ToNew(Rect.MinMaxRect(-14.5f, 8.0f, -1.5f, 22.0f));
         static readonly Rect CowsSoundZone = UsivkaWorld.ToNew(Rect.MinMaxRect(-31.5f, -5.5f, -18f, 12.5f));
         static readonly Vector2 CluckSoundXZ = UsivkaWorld.ToNew(new Vector2(-8f, 15.7f));
         static readonly Vector2 MooSoundXZ = UsivkaWorld.ToNew(new Vector2(-24.5f, 4f));
@@ -20,7 +20,7 @@ namespace Sloboda.Game
         public float lookSpeed = .09f;
 
         CharacterController body;
-        float pitch, yaw, fall, speed = Player.WalkSpeed, useTimer, shake, stride, penSound;
+        float pitch, yaw, fall, speed = Player.WalkSpeed, useTimer, shake, stride, henSound, cowSound;
         bool landed = true;
         Vector2 lookDelta;
         bool inHens, inCows;
@@ -132,19 +132,23 @@ namespace Sloboda.Game
             var p = transform.position;
             bool hens = p.x > HensSoundZone.xMin && p.x < HensSoundZone.xMax && p.z > HensSoundZone.yMin && p.z < HensSoundZone.yMax;
             bool cows = p.x > CowsSoundZone.xMin && p.x < CowsSoundZone.xMax && p.z > CowsSoundZone.yMin && p.z < CowsSoundZone.yMax;
-            penSound -= Time.deltaTime;
-            if (hens && !inHens && penSound < 0)
+            float dt = Time.deltaTime;
+            henSound -= dt;
+            cowSound -= dt;
+            if (!hens) inHens = false;
+            else if (!inHens && henSound <= 0f)
             {
-                penSound = 10;
-                R.sound.Play("cluck", new Vector3(CluckSoundXZ.x, UsivkaWorld.GroundY(CluckSoundXZ.x, CluckSoundXZ.y) + .5f, CluckSoundXZ.y), .8f);
+                henSound = 10f;
+                inHens = true;
+                R.sound.Play("cluck", new Vector3(CluckSoundXZ.x, UsivkaWorld.GroundY(CluckSoundXZ.x, CluckSoundXZ.y) + .5f, CluckSoundXZ.y), 1f);
             }
-            if (cows && !inCows && penSound < 0)
+            if (!cows) inCows = false;
+            else if (!inCows && cowSound <= 0f)
             {
-                penSound = 10;
+                cowSound = 10f;
+                inCows = true;
                 R.sound.Play("moo", new Vector3(MooSoundXZ.x, UsivkaWorld.GroundY(MooSoundXZ.x, MooSoundXZ.y) + 1f, MooSoundXZ.y), .55f);
             }
-            inHens = hens;
-            inCows = cows;
         }
 
         static bool Usable(ThingView t) => t && t.Thing != null && t switch
