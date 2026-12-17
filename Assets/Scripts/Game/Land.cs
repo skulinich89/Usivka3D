@@ -20,7 +20,7 @@ namespace Sloboda.Game
             }
         }
 
-        public static readonly Vector3 Camp = new(265, 0, -272);
+        public static readonly Vector3 Camp = UsivkaWorld.ToNew(new Vector3(265f, 0f, -272f));
 
         /// <summary>Walkable area expanded to 8200x8200m (X: -4100..4100, Z: -4100..4100).</summary>
         public static readonly Rect Bounds = Rect.MinMaxRect(-HalfSize, -HalfSize, HalfSize, HalfSize);
