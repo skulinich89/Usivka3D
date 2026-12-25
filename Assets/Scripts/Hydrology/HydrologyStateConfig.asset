@@ -27,11 +27,11 @@ MonoBehaviour:
       roadCode: T-1024
       lockCoordinates: 1
       lockedEasting:
-        hasValue: 0
-        value: 0
+        hasValue: 1
+        value: 409759.46382927365
       lockedNorthing:
-        hasValue: 0
-        value: 0
+        hasValue: 1
+        value: 5595909.107364558
       referenceWaterSurfaceElevationM:
         hasValue: 0
         value: 0
@@ -43,11 +43,11 @@ MonoBehaviour:
       roadCode: O-101004
       lockCoordinates: 1
       lockedEasting:
-        hasValue: 0
-        value: 0
+        hasValue: 1
+        value: 412554.33137091296
       lockedNorthing:
-        hasValue: 0
-        value: 0
+        hasValue: 1
+        value: 5591462.859904727
       referenceWaterSurfaceElevationM:
         hasValue: 0
         value: 0
@@ -59,11 +59,11 @@ MonoBehaviour:
       roadCode: H07
       lockCoordinates: 1
       lockedEasting:
-        hasValue: 0
-        value: 0
+        hasValue: 1
+        value: 404478.8815066828
       lockedNorthing:
-        hasValue: 0
-        value: 0
+        hasValue: 1
+        value: 5605353.278969725
       referenceWaterSurfaceElevationM:
         hasValue: 0
         value: 0
@@ -75,8 +75,8 @@ MonoBehaviour:
     targetFloodplainFillRatio: 0.75
     fillRatioProvenance: 2
     absoluteWaterSurfaceElevationM:
-      hasValue: 0
-      value: 0
+      hasValue: 1
+      value: 122.91
     relativeWaterSurfaceOffsetM:
       hasValue: 0
       value: 0
@@ -114,8 +114,8 @@ MonoBehaviour:
     targetFloodplainFillRatio: 0.15
     fillRatioProvenance: 2
     absoluteWaterSurfaceElevationM:
-      hasValue: 0
-      value: 0
+      hasValue: 1
+      value: 122.22
     relativeWaterSurfaceOffsetM:
       hasValue: 0
       value: 0

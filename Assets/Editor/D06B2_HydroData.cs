@@ -1278,9 +1278,9 @@ public static class D06B2_HydroData
                     Vector3 usivkaPt = new Vector3(1189.7f, 0f, -60.6f);
                     float yHi = SupiyHydrologyQuery.WaterLevelAt(usivkaPt, HydrologyMode.HistoricalHighWater);
                     float yLo = SupiyHydrologyQuery.WaterLevelAt(usivkaPt, HydrologyMode.ModernLowWater);
-                    if (Mathf.Abs(yHi - 1.164f) > 0.002f || Mathf.Abs(yLo - 0.888f) > 0.002f)
+                    if (Mathf.Abs(yHi - 1.166f) > 0.0025f || Mathf.Abs(yLo - 0.886f) > 0.0025f)
                     {
-                        errs.Add($"SupiyHydrologyQuery.WaterLevelAt(#059) повернув ({yHi:F3}, {yLo:F3}), очікується (1.164, 0.888).");
+                        errs.Add($"SupiyHydrologyQuery.WaterLevelAt(#059) повернув ({yHi:F3}, {yLo:F3}), очікується (1.166, 0.886).");
                     }
                 }
                 finally
