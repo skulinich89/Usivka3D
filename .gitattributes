@@ -1,2 +1,3 @@
 Assets/Generated/Meshes.asset filter=lfs diff=lfs merge=lfs -text
 Assets/Generated/Terrain_Final_4097_Hydro.asset filter=lfs diff=lfs merge=lfs -text
+Assets/Generated/Water/*.asset filter=lfs diff=lfs merge=lfs -text
