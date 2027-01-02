@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Usivka3D.Hydrology.SupiyCenterline
   sourceCsvName: D06_B1_Centerline_Proposal.csv
   sourceCsvSha256: 8D3D78872AB7690E64EFEBE8012E14049F749DFE12EF501B36C7B4B672A06D32
-  wetWidthsCsvName: D06B2_WetWidths.csv
-  wetWidthsCsvSha256: 70694B0D0B5343DF6385D836637D4A53E7C8CC19C239A11FE1D5F05828DBE2F4
+  wetWidthsCsvName: D06_C1_PostCarve_WetWidths.csv
+  wetWidthsCsvSha256: 7D339647142A01C92032F849E98D0F64696661B70F99908CC7F23697C4FDC98F
   horizontalScaleK: 0.4
   verticalScaleKy: 0.4
   referenceElevationM: 120
@@ -725,9 +725,9 @@ MonoBehaviour:
     yWaterLow: 0.918
     qaFlag: RISE(+2.05m)
     halfLeftHighU: 12
-    halfRightHighU: 6
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfRightHighU: 8
+    halfLeftLowU: 2
+    halfRightLowU: 1
   - index: 44
     sU: 4400
     unityX: 724.6
@@ -740,10 +740,10 @@ MonoBehaviour:
     hWaterLowM: 122.29
     yWaterLow: 0.916
     qaFlag: OK
-    halfLeftHighU: 0
+    halfLeftHighU: 6
     halfRightHighU: 10
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 4
+    halfRightLowU: 6
   - index: 45
     sU: 4500
     unityX: 795.3
@@ -759,7 +759,7 @@ MonoBehaviour:
     halfLeftHighU: 97
     halfRightHighU: 155
     halfLeftLowU: 30
-    halfRightLowU: 6
+    halfRightLowU: 7
   - index: 46
     sU: 4600
     unityX: 837.7
@@ -774,8 +774,8 @@ MonoBehaviour:
     qaFlag: RISE(+0.63m)
     halfLeftHighU: 68
     halfRightHighU: 101
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 7
+    halfRightLowU: 6
   - index: 47
     sU: 4700
     unityX: 894.2
@@ -790,8 +790,8 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 23
     halfRightHighU: 101
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 6
+    halfRightLowU: 6
   - index: 48
     sU: 4800
     unityX: 936.6
@@ -806,8 +806,8 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 10
     halfRightHighU: 83
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 6
+    halfRightLowU: 6
   - index: 49
     sU: 4900
     unityX: 985
@@ -822,8 +822,8 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 20
     halfRightHighU: 78
-    halfLeftLowU: 3
-    halfRightLowU: 3
+    halfLeftLowU: 7
+    halfRightLowU: 7
   - index: 50
     sU: 5000
     unityX: 1005
@@ -836,10 +836,10 @@ MonoBehaviour:
     hWaterLowM: 122.26
     yWaterLow: 0.904
     qaFlag: OK
-    halfLeftHighU: 4
+    halfLeftHighU: 6
     halfRightHighU: 53
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 6
+    halfRightLowU: 7
   - index: 51
     sU: 5100
     unityX: 974.4
@@ -854,8 +854,8 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 26
     halfRightHighU: 8
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 5
+    halfRightLowU: 6
   - index: 52
     sU: 5200
     unityX: 944.9
@@ -870,7 +870,7 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 61
     halfRightHighU: 25
-    halfLeftLowU: 0
+    halfLeftLowU: 7
     halfRightLowU: 23
   - index: 53
     sU: 5300
@@ -884,10 +884,10 @@ MonoBehaviour:
     hWaterLowM: 122.25
     yWaterLow: 0.898
     qaFlag: OK
-    halfLeftHighU: 0
+    halfLeftHighU: 6
     halfRightHighU: 46
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 6
+    halfRightLowU: 6
   - index: 54
     sU: 5400
     unityX: 1005
@@ -902,7 +902,7 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 27
     halfRightHighU: 15
-    halfLeftLowU: 1
+    halfLeftLowU: 7
     halfRightLowU: 7
   - index: 55
     sU: 5500
@@ -916,9 +916,9 @@ MonoBehaviour:
     hWaterLowM: 122.23
     yWaterLow: 0.894
     qaFlag: RISE(+0.96m)
-    halfLeftHighU: 0
+    halfLeftHighU: 7
     halfRightHighU: 19
-    halfLeftLowU: 0
+    halfLeftLowU: 7
     halfRightLowU: 15
   - index: 56
     sU: 5600
@@ -932,10 +932,10 @@ MonoBehaviour:
     hWaterLowM: 122.23
     yWaterLow: 0.892
     qaFlag: OK
-    halfLeftHighU: 5
+    halfLeftHighU: 8
     halfRightHighU: 9
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 6
+    halfRightLowU: 7
   - index: 57
     sU: 5700
     unityX: 1105.1
@@ -948,10 +948,10 @@ MonoBehaviour:
     hWaterLowM: 122.23
     yWaterLow: 0.89
     qaFlag: RISE(+0.87m)
-    halfLeftHighU: 0
-    halfRightHighU: 0
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftHighU: 6
+    halfRightHighU: 6
+    halfLeftLowU: 6
+    halfRightLowU: 6
   - index: 58
     sU: 5800
     unityX: 1165.1
@@ -965,9 +965,9 @@ MonoBehaviour:
     yWaterLow: 0.888
     qaFlag: OK
     halfLeftHighU: 53
-    halfRightHighU: 5
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfRightHighU: 7
+    halfLeftLowU: 5
+    halfRightLowU: 5
   - index: 59
     sU: 5900
     unityX: 1189.7
@@ -980,10 +980,10 @@ MonoBehaviour:
     hWaterLowM: 122.22
     yWaterLow: 0.886
     qaFlag: OK
-    halfLeftHighU: 2
+    halfLeftHighU: 7
     halfRightHighU: 55
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 6
+    halfRightLowU: 6
   - index: 60
     sU: 6000
     unityX: 1265.2
@@ -998,8 +998,8 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 27
     halfRightHighU: 177
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 6
+    halfRightLowU: 6
   - index: 61
     sU: 6100
     unityX: 1305.3
@@ -1014,8 +1014,8 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 89
     halfRightHighU: 179
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 7
+    halfRightLowU: 7
   - index: 62
     sU: 6200
     unityX: 1305.3
@@ -1030,8 +1030,8 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 133
     halfRightHighU: 207
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 7
+    halfRightLowU: 7
   - index: 63
     sU: 6300
     unityX: 1351
@@ -1046,8 +1046,8 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 144
     halfRightHighU: 308
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 8
+    halfRightLowU: 7
   - index: 64
     sU: 6400
     unityX: 1436.8
@@ -1062,8 +1062,8 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 159
     halfRightHighU: 241
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 6
+    halfRightLowU: 7
   - index: 65
     sU: 6500
     unityX: 1495.8
@@ -1079,7 +1079,7 @@ MonoBehaviour:
     halfLeftHighU: 152
     halfRightHighU: 215
     halfLeftLowU: 29
-    halfRightLowU: 0
+    halfRightLowU: 5
   - index: 66
     sU: 6600
     unityX: 1578.3
@@ -1094,8 +1094,8 @@ MonoBehaviour:
     qaFlag: RISE(+0.62m)
     halfLeftHighU: 84
     halfRightHighU: 221
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 6
+    halfRightLowU: 5
   - index: 67
     sU: 6700
     unityX: 1634.8
@@ -1110,8 +1110,8 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 162
     halfRightHighU: 164
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 6
+    halfRightLowU: 5
   - index: 68
     sU: 6800
     unityX: 1705.6
@@ -1126,8 +1126,8 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 244
     halfRightHighU: 255
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 7
+    halfRightLowU: 6
   - index: 69
     sU: 6900
     unityX: 1765.7
@@ -1142,8 +1142,8 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 303
     halfRightHighU: 269
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 5
+    halfRightLowU: 7
   - index: 70
     sU: 7000
     unityX: 1785.7
@@ -1158,8 +1158,8 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 456
     halfRightHighU: 173
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 7
+    halfRightLowU: 5
   - index: 71
     sU: 7100
     unityX: 1852.8
@@ -1174,8 +1174,8 @@ MonoBehaviour:
     qaFlag: OK
     halfLeftHighU: 444
     halfRightHighU: 101
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 6
+    halfRightLowU: 6
   - index: 72
     sU: 7200
     unityX: 1909.3
@@ -1204,10 +1204,10 @@ MonoBehaviour:
     hWaterLowM: 120.9
     yWaterLow: 0.36
     qaFlag: OK
-    halfLeftHighU: 0
+    halfLeftHighU: 7
     halfRightHighU: 85
-    halfLeftLowU: 0
-    halfRightLowU: 0
+    halfLeftLowU: 6
+    halfRightLowU: 6
   - index: 74
     sU: 7400
     unityX: 2028.3
@@ -1220,7 +1220,7 @@ MonoBehaviour:
     hWaterLowM: 120.89
     yWaterLow: 0.357
     qaFlag: OK
-    halfLeftHighU: 0
+    halfLeftHighU: 7
     halfRightHighU: 81
     halfLeftLowU: 0
     halfRightLowU: 0
